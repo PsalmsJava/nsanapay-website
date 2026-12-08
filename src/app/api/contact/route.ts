@@ -2,10 +2,17 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(request: Request) {
     try {
+        const apiKey = process.env.RESEND_API_KEY;
+        if (!apiKey) {
+            return NextResponse.json(
+                { error: "Email service is not configured." },
+                { status: 503 }
+            );
+        }
+
+        const resend = new Resend(apiKey);
         const { name, email, organization, intent, message } = await request.json();
 
         if (!name || !email || !message) {
@@ -41,9 +48,10 @@ export async function POST(request: Request) {
         }
 
         return NextResponse.json({ success: true, data }, { status: 200 });
-    } catch (err: any) {
+    } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : "Internal server error";
         return NextResponse.json(
-            { error: err.message || "Internal server error" },
+            { error: message },
             { status: 500 }
         );
     }

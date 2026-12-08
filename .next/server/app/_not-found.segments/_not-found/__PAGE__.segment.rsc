@@ -1,0 +1,31 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/2-rfe7f68bjl5.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:I[97367,["$3"],"OutletBoundary"]
+b:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$3"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$3"],"$11"]
+13:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+8:300
+8:C
+e:X
+e:C
+9:[["children",{"s":"__PAGE__","h":49314,"d":{"r":["$","$2","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],null,["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":"$@d","v":"$e","s":"$8"}}]]
+1:[["children",{"s":"/_not-found","h":49218,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+15:X
+15:C
+18:X
+18:C
+0:{"t":{"t":{"s":"","h":49170,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0B4228","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#080F0B","media":"(prefers-color-scheme: dark)"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"NsanaPay | Sell Recyclables, Escrow Deals & Pickup Haulage in Nigeria"}],["$","meta","1",{"name":"description","content":"List plastic bottles, aluminium cans, paper, cardboard, glass, and HDPE kegs on NsanaPay. Verified buyers purchase with escrow protection while integrated haulage picks up from homes and businesses across Nigeria."}],["$","meta","2",{"name":"application-name","content":"NsanaPay"}],["$","link","3",{"rel":"author","href":"https://nsana.com.ng"}],["$","meta","4",{"name":"author","content":"NsanaPay Technologies"}],["$","meta","5",{"name":"keywords","content":"NsanaPay,recycling marketplace Nigeria,sell plastic bottles Nigeria,sell aluminium cans Nigeria,sell cardboard and paper Nigeria,glass bottle reuse buyers,commercial waste recycling for businesses,circular economy Akwa Ibom,Uyo recycling pickup,waste haulage logistics Nigeria,escrow recycling payouts,PET bottles buyers Nigeria"}],["$","meta","6",{"name":"referrer","content":"origin-when-cross-origin"}],["$","meta","7",{"name":"creator","content":"NsanaPay Technologies"}],["$","meta","8",{"name":"publisher","content":"NsanaPay Technologies"}],["$","meta","9",{"name":"robots","content":"index, follow"}],["$","meta","10",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","11",{"name":"category","content":"Circular Economy & Recycling Marketplace"}],["$","link","12",{"rel":"canonical","href":"https://nsana.com.ng"}],["$","meta","13",{"property":"og:title","content":"NsanaPay | List Recyclables. Get Paid Safely. We Handle Pickup."}],["$","meta","14",{"property":"og:description","content":"Turn everyday bottles, cans, paper, and glass into steady income. Built for households, businesses, material buyers, and haulage partners in Nigeria."}],["$","meta","15",{"property":"og:url","content":"https://nsana.com.ng"}],["$","meta","16",{"property":"og:site_name","content":"NsanaPay"}],["$","meta","17",{"property":"og:locale","content":"en_NG"}],["$","meta","18",{"property":"og:image","content":"https://nsana.com.ng/images/app-mockup.png"}],["$","meta","19",{"property":"og:image:width","content":"575"}],["$","meta","20",{"property":"og:image:height","content":"584"}],["$","meta","21",{"property":"og:image:alt","content":"NsanaPay mobile app showing Naira wallet, escrow balance, and live pickup tracking"}],["$","meta","22",{"property":"og:image","content":"https://nsana.com.ng/logo.png"}],["$","meta","23",{"property":"og:image:width","content":"512"}],["$","meta","24",{"property":"og:image:height","content":"512"}],["$","meta","25",{"property":"og:image:alt","content":"NsanaPay Logo"}],["$","meta","26",{"property":"og:type","content":"website"}],["$","meta","27",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","28",{"name":"twitter:title","content":"NsanaPay | List Recyclables. Get Paid Safely. We Handle Pickup."}],["$","meta","29",{"name":"twitter:description","content":"Marketplace and integrated pickup haulage turning plastic bottles, cans, paper, and glass into verified Naira income across Nigeria."}],["$","meta","30",{"name":"twitter:image","content":"https://nsana.com.ng/images/app-mockup.png"}],["$","link","31",{"rel":"shortcut icon","href":"/logo.png"}],["$","link","32",{"rel":"icon","href":"/favicon.ico?favicon.148a-4lmd_2vf.ico","sizes":"4000x4000","type":"image/x-icon"}],["$","link","33",{"rel":"icon","href":"/logo.png"}],["$","link","34",{"rel":"apple-touch-icon","href":"/logo.png"}],["$","$L13","35",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@14","v":"$15","s":"$8"}},"a":"$@16","u":"$@17","b":"9Oh0j7zrtm665cbm8SeHo","r":"$18"}
+c:null
+17:false
+16:null
+6:"$undefined"
+14:"$undefined"
+d:"$undefined"

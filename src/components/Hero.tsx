@@ -1,146 +1,254 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState, useRef, useEffect } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { EASE_ENTER } from "./MotionPrimitives";
+import { StoreBadges } from "./StoreBadges";
 
-const stats = [
-    { value: "100%", label: "Traceable Collection Goal", accent: "text-brand" },
-    { value: "Zero", label: "Unsorted Waste Policy", accent: "text-accent-amber" },
-    { value: "₦ Daily", label: "Direct Recycler Payouts", accent: "text-accent-indigo" },
-    { value: "Akwa Ibom", label: "Pioneer Pilot Territory", accent: "text-slate-900 dark:text-white" },
+const liveTicker = [
+    { badge: "Settled", item: "500 kg · Plastic Bottle", sub: "Escrow released · Logistics" },
+    { badge: "In Transit", item: "180 kg · Aluminum Can", sub: "Escrow Held · Uyo route" },
+    { badge: "Agreed", item: "250 units · Glass Bottle", sub: "Escrow Held · Ready for pickup" },
 ];
 
-const fadeUp = {
-    initial: { opacity: 0, y: 22 },
-    animate: { opacity: 1, y: 0 },
-};
+const metrics = [
+    { value: "₦0", label: "Listing fee", sub: "Free for homes & businesses" },
+    { value: "100%", label: "Escrow-backed", sub: "Funds locked before dispatch" },
+    { value: "5 Streams", label: "Recyclables accepted", sub: "PET, cans, paper, glass & kegs" },
+    { value: "Akwa Ibom", label: "Pilot rollout", sub: "Launching in Uyo · Open to partners" },
+];
 
 export const Hero = () => {
+    const [tickerIdx, setTickerIdx] = useState<number>(0);
+    const stageRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const id = window.setInterval(() => {
+            setTickerIdx((prev) => (prev + 1) % liveTicker.length);
+        }, 4200);
+        return () => window.clearInterval(id);
+    }, []);
+
+    const { scrollYProgress } = useScroll({
+        target: stageRef,
+        offset: ["start start", "end start"],
+    });
+    const phoneY = useTransform(scrollYProgress, [0, 1], [0, -20]);
+
     return (
-        <section className="relative min-h-screen flex flex-col justify-center pt-32 pb-0 overflow-hidden">
-            {/* Ambient gradient wash */}
-            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[1000px] h-[500px] bg-gradient-to-tr from-brand/15 via-brand-bright/10 to-transparent blur-[130px] rounded-full pointer-events-none -z-10" />
-
-            {/* Blueprint grid */}
-            <div
-                className="absolute inset-0 -z-10 opacity-[0.35] dark:opacity-[0.15] pointer-events-none"
-                style={{
-                    maskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent)",
-                    WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent)",
-                    backgroundImage:
-                        "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
-                    backgroundSize: "56px 56px",
-                    color: "rgb(148 163 184 / 0.35)",
-                }}
-                aria-hidden
-            />
-
-            {/* Floating material motifs */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden>
-                <div className="animate-float absolute top-32 left-[8%] w-16 h-16 rounded-full border border-brand/25 bg-brand/5 flex items-center justify-center">
-                    <span className="text-brand/50 text-xs font-bold tracking-widest">PET</span>
-                </div>
-                <div
-                    className="animate-float absolute bottom-44 right-[10%] w-20 h-20 rounded-2xl border border-accent-amber/25 bg-accent-amber/5 flex items-center justify-center"
-                    style={{ animationDelay: "2.5s" }}
-                >
-                    <span className="text-accent-amber/60 text-xs font-bold tracking-widest">CAN</span>
-                </div>
-                <div
-                    className="animate-float absolute top-52 right-[22%] hidden lg:flex w-14 h-14 rounded-xl border border-accent-indigo/25 bg-accent-indigo/5 items-center justify-center"
-                    style={{ animationDelay: "4s" }}
-                >
-                    <span className="text-accent-indigo/50 text-[10px] font-bold tracking-widest">ALU</span>
-                </div>
-            </div>
-
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 w-full my-auto">
-                <div className="max-w-4xl mx-auto text-center">
-                    <motion.div
-                        {...fadeUp}
-                        transition={{ duration: 0.45 }}
-                        className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-brand/10 dark:bg-brand/15 border border-brand/25 text-brand dark:text-brand-bright text-xs sm:text-sm font-semibold mb-8"
-                    >
-                        <span className="relative flex w-2 h-2">
-                            <span className="absolute inline-flex w-full h-full rounded-full bg-brand opacity-60 animate-ping" />
-                            <span className="relative inline-flex w-2 h-2 rounded-full bg-brand" />
-                        </span>
-                        Made for Nigeria · Launching in Akwa Ibom State
-                    </motion.div>
-
-                    <motion.h1
-                        {...fadeUp}
-                        transition={{ duration: 0.55, delay: 0.08 }}
-                        className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.06] text-slate-900 dark:text-white text-balance"
-                    >
-                        Powering{" "}
-                        <span className="bg-clip-text text-transparent bg-gradient-to-r from-brand via-brand-bright to-emerald-600">
-                            Circular Economy
-                        </span>
-                    </motion.h1>
-
-                    <motion.p
-                        {...fadeUp}
-                        transition={{ duration: 0.55, delay: 0.16 }}
-                        className="mt-6 text-lg sm:text-2xl text-slate-600 dark:text-slate-300 font-normal max-w-2xl mx-auto leading-relaxed text-balance"
-                    >
-                        We turn everyday recyclable waste into real income for households,
-                        clean material for vendors, and a cleaner Nigeria for everyone.
-                    </motion.p>
-
-                    <motion.div
-                        {...fadeUp}
-                        transition={{ duration: 0.55, delay: 0.26 }}
-                        className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
-                    >
-                        <a
-                            href="#partner"
-                            className="group w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-2xl text-base font-semibold bg-brand hover:bg-brand-dark text-white shadow-brand-glow transition-all duration-300 hover:-translate-y-1"
+        <section className="relative pt-32 sm:pt-36 lg:pt-40 pb-12 sm:pb-16 bg-canvas dark:bg-surface-dark overflow-x-clip">
+            <div className="max-w-7xl mx-auto px-5 sm:px-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+                    {/* Left Cleva/Grey editorial column */}
+                    <div className="lg:col-span-6">
+                        <motion.div
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5, ease: EASE_ENTER }}
+                            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-brand-light dark:bg-brand/15 text-forest dark:text-brand-bright text-xs font-semibold tracking-wide"
                         >
-                            Partner With Us
-                            <svg
-                                className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
+                            <span className="w-1.5 h-1.5 rounded-full bg-brand dark:bg-brand-bright" aria-hidden />
+                            Recyclables marketplace + pickup haulage
+                        </motion.div>
+
+                        <h1 className="mt-6 font-display text-[2.65rem] sm:text-[3.45rem] lg:text-[4rem] xl:text-[4.35rem] font-bold tracking-[-0.036em] leading-[1.04] text-ink dark:text-[#F4F6F3] text-balance">
+                            <span className="block overflow-hidden pb-1">
+                                <motion.span
+                                    initial={{ y: "100%", opacity: 0 }}
+                                    animate={{ y: 0, opacity: 1 }}
+                                    transition={{ duration: 0.68, delay: 0.05, ease: EASE_ENTER }}
+                                    className="block"
+                                >
+                                    List recyclables.
+                                </motion.span>
+                            </span>
+                            <span className="block overflow-hidden pb-1">
+                                <motion.span
+                                    initial={{ y: "100%", opacity: 0 }}
+                                    animate={{ y: 0, opacity: 1 }}
+                                    transition={{ duration: 0.68, delay: 0.13, ease: EASE_ENTER }}
+                                    className="block text-forest dark:text-brand-bright"
+                                >
+                                    Get paid safely.
+                                </motion.span>
+                            </span>
+                            <span className="block overflow-hidden pb-1">
+                                <motion.span
+                                    initial={{ y: "100%", opacity: 0 }}
+                                    animate={{ y: 0, opacity: 1 }}
+                                    transition={{ duration: 0.68, delay: 0.21, ease: EASE_ENTER }}
+                                    className="block"
+                                >
+                                    We handle pickup.
+                                </motion.span>
+                            </span>
+                        </h1>
+
+                        <motion.p
+                            initial={{ opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.65, delay: 0.28, ease: EASE_ENTER }}
+                            className="mt-6 text-base sm:text-[1.12rem] text-ink-secondary dark:text-[#A0B1A7] leading-[1.72] max-w-[50ch] prose-justify"
+                        >
+                            Built for everyone — from households clearing empty bottles and cans to businesses of
+                            all sizes turning daily packaging waste into steady income instead of filling canals.
+                            Verified buyers lock payment in escrow while integrated haulage delivers.
+                        </motion.p>
+
+                        <motion.div
+                            initial={{ opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.65, delay: 0.36, ease: EASE_ENTER }}
+                            className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5"
+                        >
+                            <a
+                                href="#app-preview"
+                                className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-[15px] font-semibold bg-forest hover:bg-forest-deep dark:bg-brand dark:hover:bg-brand-dark text-white shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-0.5"
                             >
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                        </a>
+                                Get Early Access
+                                <svg
+                                    className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                    strokeWidth={2.2}
+                                >
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                </svg>
+                            </a>
 
-                        <a
-                            href="#solution"
-                            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-2xl text-base font-semibold border border-slate-300 dark:border-surface-dark-border bg-white/60 dark:bg-slate-900/40 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:border-brand/40 transition-all duration-300"
+                            <a
+                                href="#partner"
+                                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-[15px] font-semibold bg-surface-soft hover:bg-surface-warm dark:bg-surface-dark-card dark:hover:bg-surface-dark-elevated text-ink dark:text-[#F4F6F3] transition-all duration-300"
+                            >
+                                Partner With Us
+                            </a>
+                        </motion.div>
+
+                        {/* Official-style Coming Soon Store Badges */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.65, delay: 0.44, ease: EASE_ENTER }}
+                            className="mt-7"
                         >
-                            Explore the Loop
-                        </a>
+                            <StoreBadges tone="dark" compact href="#app-preview" />
+                        </motion.div>
+
+                        {/* Cleva-style Credibility Strip right below CTAs */}
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.7, delay: 0.52 }}
+                            className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] font-medium text-ink-muted dark:text-[#84968C]"
+                        >
+                            {[
+                                "Escrow before pickup",
+                                "Direct NUBAN bank payouts",
+                                "Door-to-buyer haulage",
+                            ].map((item) => (
+                                <span key={item} className="inline-flex items-center gap-2">
+                                    <span className="w-4 h-4 rounded-full bg-brand-light dark:bg-brand/20 text-forest dark:text-brand-bright flex items-center justify-center">
+                                        <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={3}>
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </span>
+                                    {item}
+                                </span>
+                            ))}
+                        </motion.div>
+                    </div>
+
+                    {/* Right Grey/Myaza Soft Mint Product Showcase housing real dual-phone mockup */}
+                    <motion.div
+                        ref={stageRef}
+                        initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ duration: 0.85, delay: 0.14, ease: EASE_ENTER }}
+                        className="lg:col-span-6"
+                    >
+                        <div className="relative rounded-[36px] bg-[#EAF5EE] dark:bg-[#0D2017] dark-surface-sheen pt-8 px-5 sm:pt-10 sm:px-8 pb-6 overflow-hidden">
+                            {/* Floating top-right status chip (Myaza-style) */}
+                            <div className="flex items-center justify-between gap-2 px-1 mb-2">
+                                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 dark:bg-surface-dark-card/90 text-[11px] font-semibold text-forest dark:text-brand-bright shadow-subtle">
+                                    <span className="relative flex w-2 h-2">
+                                        <span className="absolute inline-flex w-full h-full rounded-full bg-brand opacity-55 animate-ping" />
+                                        <span className="relative inline-flex w-2 h-2 rounded-full bg-brand" />
+                                    </span>
+                                    NsanaPay Mobile
+                                </span>
+                                <span className="px-3 py-1 rounded-full bg-accent-amber-soft dark:bg-accent-amber/20 text-[11px] font-semibold text-accent-amber dark:text-accent-amber-bright">
+                                    Coming Soon · Android &amp; iOS
+                                </span>
+                            </div>
+
+                            <motion.div
+                                style={{ y: phoneY }}
+                                className="relative mx-auto max-w-[540px] flex items-center justify-center py-2 will-change-transform"
+                            >
+                                <Image
+                                    src="/images/app-mockup.png"
+                                    alt="NsanaPay mobile app showing Naira wallet, escrow balance, active glass bottle deal, and live pickup tracking map in Uyo, Akwa Ibom"
+                                    width={575}
+                                    height={584}
+                                    priority
+                                    sizes="(max-width: 1024px) 92vw, 540px"
+                                    className="w-full h-auto max-h-[430px] sm:max-h-[470px] object-contain drop-shadow-[0_26px_42px_rgba(7,40,22,0.22)]"
+                                />
+                            </motion.div>
+
+                            {/* Myaza-style live settlement & tracking ticker */}
+                            <div className="mt-2 rounded-2xl bg-white/92 dark:bg-surface-dark-card/95 backdrop-blur-md px-4 py-3.5 shadow-card">
+                                <AnimatePresence mode="wait">
+                                    <motion.div
+                                        key={liveTicker[tickerIdx].item}
+                                        initial={{ opacity: 0, y: 5 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0, y: -5 }}
+                                        transition={{ duration: 0.25, ease: EASE_ENTER }}
+                                        className="flex items-center justify-between gap-3"
+                                    >
+                                        <div className="flex items-center gap-2.5 min-w-0">
+                                            <span className="px-2.5 py-0.5 rounded-full bg-brand-light dark:bg-brand/20 text-forest dark:text-brand-bright text-[11px] font-semibold shrink-0">
+                                                {liveTicker[tickerIdx].badge}
+                                            </span>
+                                            <span className="text-xs sm:text-[13px] font-bold text-ink dark:text-white truncate">
+                                                {liveTicker[tickerIdx].item}
+                                            </span>
+                                        </div>
+                                        <span className="hidden sm:inline text-[11.5px] text-ink-muted dark:text-[#8E9F95] shrink-0">
+                                            {liveTicker[tickerIdx].sub}
+                                        </span>
+                                    </motion.div>
+                                </AnimatePresence>
+                            </div>
+                        </div>
                     </motion.div>
                 </div>
-            </div>
 
-            {/* Impact strip */}
-            <motion.div
-                initial={{ opacity: 0, y: 28 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.45 }}
-                className="mt-20 w-full border-t border-slate-200/80 dark:border-surface-dark-border bg-slate-50/70 dark:bg-surface-dark-card/50 backdrop-blur-sm"
-            >
-                <div className="max-w-7xl mx-auto px-6 sm:px-8 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
-                    {stats.map((s, i) => (
-                        <div
-                            key={s.label}
-                            className={`text-center ${i > 0 ? "lg:border-l lg:border-slate-200 dark:lg:border-surface-dark-border" : ""}`}
-                        >
-                            <p className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${s.accent}`}>
-                                {s.value}
+                {/* Myaza / Grey horizontal proof strip */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.45, ease: EASE_ENTER }}
+                    className="mt-14 sm:mt-16 rounded-[28px] bg-surface-soft dark:bg-surface-dark-soft px-6 sm:px-10 py-8 grid grid-cols-2 lg:grid-cols-4 gap-8"
+                >
+                    {metrics.map((m) => (
+                        <div key={m.label}>
+                            <p className="font-display text-2xl sm:text-[1.85rem] font-bold tracking-[-0.03em] text-ink dark:text-white tabular-nums">
+                                {m.value}
                             </p>
-                            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium">
-                                {s.label}
+                            <p className="mt-1 text-sm font-semibold text-ink dark:text-[#DDE5E0]">
+                                {m.label}
+                            </p>
+                            <p className="mt-0.5 text-xs text-ink-muted dark:text-[#7E9186]">
+                                {m.sub}
                             </p>
                         </div>
                     ))}
-                </div>
-            </motion.div>
+                </motion.div>
+            </div>
         </section>
     );
 };

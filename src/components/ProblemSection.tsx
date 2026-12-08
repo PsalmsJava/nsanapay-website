@@ -3,86 +3,106 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { SectionHeading } from "./SectionHeading";
+import { EASE_ENTER, VIEWPORT_CONFIG } from "./MotionPrimitives";
 
 const problems = [
     {
         stat: "< 12%",
-        title: "Recovered & Recycled",
-        desc: "Over 88% of valuable plastic bottles and aluminium cans are lost to open burning and landfills.",
-        accent: "from-red-500/10 to-transparent text-red-600 dark:text-red-400 ring-red-200 dark:ring-red-900/50",
-        icon: (
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.9a2 2 0 00-3.4 0z" />
-            </svg>
-        ),
+        barFill: 0.12,
+        barColor: "bg-accent-amber-bright",
+        label: "Recovery rate",
+        title: "Lost to drains, canals & dumps",
+        desc: "Most plastic bottles, drink cans, and paper packaging never reach a recycling plant — clogging urban canals, worsening flooding, or burning in open sites.",
     },
     {
-        stat: "Unorganized",
-        title: "Fragmented Economics",
-        desc: "Informal waste collectors bear heavy physical burdens with no standardized pricing, delayed payments, or digital safety nets.",
-        accent: "from-amber-500/10 to-transparent text-accent-amber ring-amber-200 dark:ring-amber-900/50",
-        icon: (
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.7 0-3 1.3-3 3s1.3 3 3 3 3 1.3 3 3-1.3 3-3 3m0-12V6m0 12v-2M5 12H3m18 0h-2" />
-                <circle cx="12" cy="12" r="9" />
-            </svg>
-        ),
+        stat: "88%+",
+        barFill: 0.88,
+        barColor: "bg-forest dark:bg-brand",
+        label: "Unrecovered value",
+        title: "Daily income thrown in the bin",
+        desc: "Bars, restaurants, hotels, offices, and households discard clean bottles, cans, and cartons every week without an effortless way to connect with paying buyers.",
     },
     {
-        stat: "Broken Supply",
-        title: "Empty Factories",
-        desc: "Recycling plants operate below installed capacity because there is no predictable, clean supply chain bringing sorted materials to their gates.",
-        accent: "from-brand/10 to-transparent text-brand ring-brand/25",
-        icon: (
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 21h18M4 21V10l6 4V10l6 4V8l4-2v15" />
-            </svg>
-        ),
+        stat: "3-Way",
+        barFill: 0.64,
+        barColor: "bg-brand",
+        label: "Supply bottleneck",
+        title: "Disconnected listing, trust & haulage",
+        desc: "Reuse vendors and factories operate below capacity because sellers, verified payment escrow, and pickup logistics rarely live in the same reliable system.",
     },
 ];
 
 export const ProblemSection = () => {
     return (
-        <section id="problem" className="py-24 sm:py-28 bg-slate-50 dark:bg-surface-dark transition-colors duration-300">
-            <div className="max-w-7xl mx-auto px-6 sm:px-8">
-                <SectionHeading
-                    align="left"
-                    eyebrow="The Challenge"
-                    title={
-                        <>
-                            Nigeria produces over{" "}
-                            <span className="text-brand dark:text-brand-bright">2.5 million tonnes</span> of plastic
-                            waste every year.
-                        </>
-                    }
-                    description="Most of it ends up clogging municipal drains, polluting coastal waterlines, or burning in open dumps. Yet, plastic bottles and aluminium cans are raw industrial assets with quantifiable monetary value."
-                />
+        <section id="problem" className="py-24 sm:py-32 bg-surface-soft dark:bg-surface-dark-soft">
+            <div className="max-w-7xl mx-auto px-5 sm:px-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end">
+                    <div className="lg:col-span-7">
+                        <SectionHeading
+                            align="left"
+                            eyebrow="The Challenge"
+                            title={
+                                <>
+                                    Nigeria generates over{" "}
+                                    <span className="text-forest dark:text-brand-bright">
+                                        2.5 million tonnes
+                                    </span>{" "}
+                                    of plastic waste every year.
+                                </>
+                            }
+                        />
+                    </div>
+                    <motion.div
+                        initial={{ opacity: 0, y: 18 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={VIEWPORT_CONFIG}
+                        transition={{ duration: 0.65, delay: 0.1, ease: EASE_ENTER }}
+                        className="lg:col-span-5"
+                    >
+                        <p className="text-base sm:text-[1.06rem] text-ink-secondary dark:text-[#9CAEA4] leading-[1.72] prose-justify">
+                            Instead of filling waste bins, choking canals, or burning in dumpsites behind homes,
+                            bars, and hotels, plastic bottles, aluminium cans, cartons, and glass are industrial
+                            commodities with repeatable naira value.
+                        </p>
+                    </motion.div>
+                </div>
 
-                <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+                {/* Completely borderless pure-white elevated cards */}
+                <div className="mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
                     {problems.map((p, i) => (
                         <motion.article
                             key={p.title}
                             initial={{ opacity: 0, y: 24 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-80px" }}
-                            transition={{ duration: 0.5, delay: i * 0.1 }}
-                            whileHover={{ y: -6 }}
-                            className="group relative p-8 rounded-3xl bg-white dark:bg-surface-dark-card border border-slate-200/80 dark:border-surface-dark-border shadow-soft hover:shadow-lift transition-shadow overflow-hidden"
+                            viewport={VIEWPORT_CONFIG}
+                            transition={{ duration: 0.6, delay: i * 0.09, ease: EASE_ENTER }}
+                            className="group rounded-[28px] p-8 sm:p-9 bg-white dark:bg-surface-dark-card dark-surface-sheen hover:shadow-card-hover transition-all duration-350 hover:-translate-y-1 flex flex-col justify-between"
                         >
-                            <div
-                                className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${p.accent.split(" ")[0]} opacity-0 group-hover:opacity-100 transition-opacity`}
-                                aria-hidden
-                            />
-                            <div
-                                className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${p.accent} ring-1 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-300`}
-                            >
-                                {p.icon}
+                            <div>
+                                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted dark:text-[#7E9186]">
+                                    {p.label}
+                                </p>
+                                <p className="mt-5 font-display text-[2.75rem] sm:text-[3.1rem] font-bold tracking-[-0.035em] leading-none text-ink dark:text-white tabular-nums">
+                                    {p.stat}
+                                </p>
+                                <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.015em] text-ink dark:text-[#F4F6F3]">
+                                    {p.title}
+                                </h3>
+                                <p className="mt-3 text-[15px] text-ink-secondary dark:text-[#9CAEA4] leading-[1.68] prose-justify">
+                                    {p.desc}
+                                </p>
                             </div>
-                            <p className="text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                                {p.stat}
-                            </p>
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-2">{p.title}</h3>
-                            <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">{p.desc}</p>
+
+                            {/* Subtle scroll-animated visual ratio bar */}
+                            <div className="mt-8 h-1.5 w-full rounded-full bg-surface-soft dark:bg-white/[0.06] overflow-hidden">
+                                <motion.div
+                                    initial={{ scaleX: 0 }}
+                                    whileInView={{ scaleX: p.barFill }}
+                                    viewport={VIEWPORT_CONFIG}
+                                    transition={{ duration: 0.95, delay: 0.2 + i * 0.1, ease: EASE_ENTER }}
+                                    className={`h-full w-full origin-left rounded-full ${p.barColor}`}
+                                />
+                            </div>
                         </motion.article>
                     ))}
                 </div>

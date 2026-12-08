@@ -2,86 +2,137 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --color-brand: #00a86b;
-  --color-brand-bright: #00d484;
-  --color-brand-dark: #00875a;
-  --color-brand-light: #e6f7f0;
-
-  --color-surface-dark: #0a0f1a;
-  --color-surface-dark-card: #101828;
-  --color-surface-dark-border: #1e293b;
-
-  --color-accent-amber: #f59e0b;
-  --color-accent-indigo: #6366f1;
-
+/* Bind Next.js font CSS variables inline so font-sans and font-display always resolve cleanly */
+@theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif,
+    system-ui, -apple-system, sans-serif;
+}
 
-  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -8px rgb(15 23 42 / 0.08);
-  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04), 0 16px 40px -12px rgb(15 23 42 / 0.16);
-  --shadow-brand-glow: 0 8px 32px -8px rgb(0 168 107 / 0.45);
+@theme {
+  /* Calm, earthy NsanaPay brand palette derived from logo & mobile app */
+  --color-forest: #0b4228;
+  --color-forest-deep: #072919;
+  --color-forest-mid: #145937;
 
-  --animate-float: float 10s ease-in-out infinite;
-  --animate-spin-slow: spin 24s linear infinite;
-  --animate-pulse-soft: pulse-soft 3s ease-in-out infinite;
+  --color-brand: #00a86b;
+  --color-brand-bright: #10c982;
+  --color-brand-dark: #008a58;
+  --color-brand-light: #e8f5ee;
 
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-24px) rotate(6deg); }
-  }
-  @keyframes pulse-soft {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.55; }
-  }
+  --color-accent-amber: #c97804;
+  --color-accent-amber-bright: #f59e0c;
+  --color-accent-amber-soft: #fdf3dc;
+
+  /* Relaxing warm daylight paper & stone surfaces */
+  --color-canvas: #fcfaf6;
+  --color-surface-soft: #f3f1ea;
+  --color-surface-warm: #edeae0;
+  --color-cream: #f5f3e7;
+  --color-sage: #e8efe8;
+  --color-field: #f1efe7;
+
+  /* Calm forest-charcoal inks */
+  --color-ink: #132018;
+  --color-ink-secondary: #48574e;
+  --color-ink-muted: #707f76;
+
+  /* App-aligned dark mode surfaces */
+  --color-surface-dark: #080f0b;
+  --color-surface-dark-soft: #0e1812;
+  --color-surface-dark-card: #132019;
+  --color-surface-dark-elevated: #192b21;
+
+  /* Soft, calm multi-stop physical elevation */
+  --shadow-subtle: 0 1px 2px rgb(10 30 19 / 0.03), 0 6px 18px -8px rgb(10 30 19 / 0.05);
+  --shadow-card: 0 2px 4px rgb(10 30 19 / 0.03), 0 14px 36px -14px rgb(10 30 19 / 0.07);
+  --shadow-card-hover: 0 4px 12px rgb(10 30 19 / 0.05), 0 24px 48px -18px rgb(10 30 19 / 0.12);
+  --shadow-monolith: 0 4px 10px rgb(7 32 19 / 0.06), 0 28px 64px -22px rgb(7 32 19 / 0.2);
+  --shadow-nav: 0 1px 0 rgb(19 32 24 / 0.04), 0 10px 28px -16px rgb(19 32 24 / 0.08);
+  --shadow-phone: 0 22px 50px -14px rgb(6 28 16 / 0.3), 0 6px 16px -4px rgb(6 28 16 / 0.12);
 }
 
 html {
   scroll-padding-top: 5.5rem;
+  font-family: var(--font-sans);
 }
 
 body {
+  font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: var(--color-brand);
+  background-color: var(--color-forest);
   color: #ffffff;
 }
 
+.dark ::selection {
+  background-color: var(--color-brand);
+  color: #04150d;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 2px solid color-mix(in srgb, var(--color-brand) 65%, transparent);
+  outline-offset: 3px;
+  border-radius: 8px;
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 9px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--color-brand) 35%, transparent);
-  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-forest) 24%, transparent);
+  border-radius: 999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--color-brand) 60%, transparent);
+  background: color-mix(in srgb, var(--color-forest) 45%, transparent);
   background-clip: content-box;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-brand) 28%, transparent);
 }
 
 @utility glass-nav {
-  background: rgb(255 255 255 / 0.78);
-  backdrop-filter: blur(16px) saturate(1.6);
-  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  background: rgb(252 250 246 / 0.86);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow: var(--shadow-nav);
 }
 
 .dark .glass-nav,
 :where(.dark) .glass-nav {
-  background: rgb(10 15 26 / 0.78);
+  background: rgb(8 15 11 / 0.84);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.05), 0 16px 36px -16px rgb(0 0 0 / 0.5);
+}
+
+@utility dark-surface-sheen {
+  box-shadow: var(--shadow-card);
+}
+
+.dark .dark-surface-sheen,
+:where(.dark) .dark-surface-sheen {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 16px 38px -20px rgb(0 0 0 / 0.5);
+}
+
+/* Evenly justified editorial prose with safe auto-hyphenation */
+@utility prose-justify {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 @utility text-balance {
@@ -90,5 +141,7 @@ body {
 
 @utility no-scrollbar {
   scrollbar-width: none;
-  &::-webkit-scrollbar { display: none; }
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

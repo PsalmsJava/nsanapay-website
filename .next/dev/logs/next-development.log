@@ -1,0 +1,38 @@
+{"timestamp":"00:00:01.172","source":"Server","level":"LOG","message":"- Cache Components enabled"}
+{"timestamp":"00:00:01.172","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
+{"timestamp":"00:00:01.172","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:27.261","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:06:47.020","source":"Server","level":"LOG","message":"✓ Compiled in 925ms"}
+{"timestamp":"00:09:06.628","source":"Server","level":"LOG","message":"✓ Compiled in 366ms"}
+{"timestamp":"00:10:55.170","source":"Server","level":"LOG","message":"✓ Compiled in 219ms"}
+{"timestamp":"00:12:50.670","source":"Server","level":"LOG","message":"✓ Compiled in 492ms"}
+{"timestamp":"00:24:10.088","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:10:06.620","source":"Server","level":"LOG","message":"✓ Compiled in 245ms"}
+{"timestamp":"01:10:35.328","source":"Server","level":"LOG","message":"✓ Compiled in 151ms"}
+{"timestamp":"01:10:55.213","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:11:23.574","source":"Server","level":"LOG","message":"✓ Compiled in 637ms"}
+{"timestamp":"01:11:37.376","source":"Server","level":"LOG","message":"✓ Compiled in 451ms"}
+{"timestamp":"01:25:13.896","source":"Server","level":"LOG","message":"✓ Compiled in 392ms"}
+{"timestamp":"01:26:02.851","source":"Server","level":"LOG","message":"✓ Compiled in 323ms"}
+{"timestamp":"01:26:17.179","source":"Server","level":"LOG","message":"✓ Compiled in 106ms"}
+{"timestamp":"01:26:17.296","source":"Server","level":"LOG","message":"✓ Compiled in 101ms"}
+{"timestamp":"01:26:17.374","source":"Server","level":"LOG","message":"✓ Compiled in 55ms"}
+{"timestamp":"01:26:17.735","source":"Server","level":"LOG","message":"✓ Compiled in 328ms"}
+{"timestamp":"01:26:17.790","source":"Server","level":"LOG","message":"✓ Compiled in 54ms"}
+{"timestamp":"01:33:12.907","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:39:52.067","source":"Server","level":"LOG","message":"✓ Compiled in 1135ms"}
+{"timestamp":"01:39:52.569","source":"Server","level":"LOG","message":"✓ Compiled in 376ms"}
+{"timestamp":"01:41:09.785","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:43:19.911","source":"Server","level":"LOG","message":"✓ Compiled in 185ms"}
+{"timestamp":"01:43:58.147","source":"Server","level":"LOG","message":"✓ Compiled in 827ms"}
+{"timestamp":"01:44:06.682","source":"Server","level":"LOG","message":"✓ Compiled in 44ms"}
+{"timestamp":"01:44:52.865","source":"Server","level":"LOG","message":"✓ Compiled in 166ms"}
+{"timestamp":"01:46:13.690","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"02:13:51.824","source":"Server","level":"LOG","message":"✓ Compiled in 226ms"}
+{"timestamp":"02:28:35.287","source":"Server","level":"LOG","message":"✓ Compiled in 37ms"}
+{"timestamp":"02:29:02.210","source":"Server","level":"LOG","message":"✓ Compiled in 203ms"}
+{"timestamp":"02:29:02.327","source":"Server","level":"LOG","message":"✓ Compiled in 65ms"}
+{"timestamp":"02:29:02.407","source":"Server","level":"LOG","message":"✓ Compiled in 52ms"}
+{"timestamp":"02:29:02.552","source":"Server","level":"LOG","message":"✓ Compiled in 137ms"}
+{"timestamp":"02:30:08.476","source":"Server","level":"LOG","message":"✓ Compiled in 358ms"}
+{"timestamp":"02:37:11.508","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
